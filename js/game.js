@@ -17,7 +17,15 @@ import { binInfo, binPosition, BIN_IDS } from './bins.js';
 import { pickLevelItems, indexById } from './items.js';
 import { needed, halfSize, scatterItems } from './levels.js';
 import { setClockHandler } from './components/game-clock.js';
-import { storage, loadPlayer, savePlayer, forgetPlayer, loadLocalProgress, saveLocalProgress } from './storage.js';
+import {
+  storage,
+  loadPlayer,
+  loadPlayerByNickname,
+  savePlayer,
+  forgetPlayer,
+  loadLocalProgress,
+  saveLocalProgress
+} from './storage.js';
 import { scoreDrop, comboMultiplier, allowedMistakes, isPassed } from '../shared/scoring.js';
 
 const THREE = AFRAME.THREE;
@@ -187,7 +195,8 @@ export class Game {
     if (check.code) return ui.setNameError(t(`start.errors.${check.code}`));
 
     ui.setStartBusy(true);
-    const key = saved && saved.nickname.toLowerCase() === check.value.toLowerCase() ? saved.key : undefined;
+    const remembered = loadPlayerByNickname(check.value);
+    const key = remembered ? remembered.key : undefined;
     const res = await api.claimOrResume(check.value, key, loadLocalProgress(check.value).discovered);
     ui.setStartBusy(false);
 

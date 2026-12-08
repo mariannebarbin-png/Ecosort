@@ -46,7 +46,7 @@ export const STRINGS = {
   start: {
     nicknameLabel: 'Your Eco Ranger name',
     nicknamePlaceholder: 'e.g. Ranger_Kai',
-    nicknameHelp: '1 to 12 letters, numbers, spaces, _ or -. Please do not use your real name.',
+    nicknameHelp: '1 to 12 letters, numbers, spaces, _ or -.',
     play: 'Play',
     guest: 'Play as guest',
     guestNote: 'Guests are not on the leaderboard. Progress stays on this device.',

@@ -106,4 +106,3 @@ All on-screen words are in `js/strings.js`.
 - Nickname claim with device key, server-checked scores, leaderboard
 - Offline fallback: the game still works if the API is down
 
-Coming next: final polish and the full documentation.
