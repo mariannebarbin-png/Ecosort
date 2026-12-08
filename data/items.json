@@ -1,0 +1,164 @@
+{
+  "_about": "EcoSort item pool. This file is the single source of truth: scripts/build-seed.js turns it into database/seed.sql, and the game loads it as an offline fallback when the API is down. basis = 'denr_draft' only when the DENR draft order (Series of 2014) names the material; otherwise 'common_practice'. basisRef points to the part of the draft that names it.",
+  "items": [
+    { "id": "banana-peel", "name": "Banana peel", "bin": "biodegradable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: fruits and vegetables",
+      "why": "A banana peel is part of a fruit. Tiny living things in the soil can break it down, so it goes in the green bin.",
+      "funFact": "Fruit and vegetable scraps can be turned into compost, a dark soil that helps plants grow.",
+      "shape": "peel", "color": "#F5D547", "accent": "#7A5C1E" },
+
+    { "id": "apple-core", "name": "Apple core", "bin": "biodegradable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: fruits and vegetables",
+      "why": "An apple core is what is left of a fruit. It rots and turns back into soil.",
+      "funFact": "The seeds inside an apple core are plant parts too, so they are biodegradable.",
+      "shape": "core", "color": "#F3E6BF", "accent": "#D94F4F" },
+
+    { "id": "dried-leaves", "name": "Dried leaves", "bin": "biodegradable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: leaves",
+      "why": "Leaves come from plants. They break down on their own and become food for the soil.",
+      "funFact": "In a forest, fallen leaves slowly turn into soil all by themselves.",
+      "shape": "leaves", "color": "#C98A3D", "accent": "#8C5A22" },
+
+    { "id": "kangkong-stems", "name": "Kangkong stems", "bin": "biodegradable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: fruits and vegetables",
+      "why": "Kangkong is a vegetable. Its leftover stems can rot and become compost.",
+      "funFact": "Kangkong grows well in wet places like ponds and muddy fields.",
+      "shape": "stems", "color": "#5DBB63", "accent": "#3E8E45" },
+
+    { "id": "mango-peel", "name": "Mango peel", "bin": "biodegradable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: fruits and vegetables",
+      "why": "A mango peel is part of a fruit, so it goes in green with other food scraps.",
+      "funFact": "Many people call the mango the national fruit of the Philippines.",
+      "shape": "peel", "color": "#F2A93B", "accent": "#8BB83A" },
+
+    { "id": "twigs", "name": "Twigs", "bin": "biodegradable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: twigs",
+      "why": "Twigs are small pieces of trees. Wood from plants breaks down over time.",
+      "funFact": "Small twigs mixed into a compost pile help air move through it.",
+      "shape": "twigs", "color": "#8B5A2B", "accent": "#6B4420" },
+
+    { "id": "eggshell", "name": "Eggshell", "bin": "biodegradable", "tier": 2, "basis": "common_practice", "basisRef": null,
+      "why": "Eggshells are kitchen scraps. They break down slowly, so people usually put them with biodegradable waste.",
+      "funFact": "Some gardeners crush eggshells and mix them into the soil.",
+      "shape": "eggshell", "color": "#F7F1E3", "accent": "#E9D9B8" },
+
+    { "id": "wood-scrap", "name": "Wood scrap", "bin": "biodegradable", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 5 table: wood",
+      "why": "Wood comes from trees, so a small piece of wood from home goes in green. Big piles from building work are handled separately.",
+      "funFact": "Mushrooms and other fungi help break down old wood in nature.",
+      "shape": "plank", "color": "#B07A45", "accent": "#8A5A2E" },
+
+    { "id": "greasy-pizza-box", "name": "Greasy pizza box", "bin": "biodegradable", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 5 table: soiled or wet paper",
+      "why": "Paper with food grease on it cannot be recycled. Soiled paper goes in the green bin.",
+      "funFact": "Paper for recycling must be clean and dry. Grease and food make it hard to turn into new paper.",
+      "shape": "pizzaBox", "color": "#D9B382", "accent": "#9C6B3A" },
+
+    { "id": "wet-newspaper", "name": "Wet newspaper", "bin": "biodegradable", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 5 table: soiled or wet paper",
+      "why": "Wet paper is soft and soggy, so it cannot be recycled. Wet paper goes in the green bin.",
+      "funFact": "Paper is made from plant fibers. That is why wet paper can rot like leaves.",
+      "shape": "newspaper", "color": "#B9C3CF", "accent": "#5B6B80" },
+
+    { "id": "coconut-shell", "name": "Coconut shell", "bin": "biodegradable", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 7(11): coco waste",
+      "why": "A coconut shell comes from a plant, so it is biodegradable. Coco waste can even be made into coir, a strong fiber!",
+      "funFact": "Coir from coconuts is used to make ropes, mats and doormats.",
+      "shape": "coconut", "color": "#7A4E2D", "accent": "#F4EBDD" },
+
+    { "id": "plastic-bottle", "name": "Plastic bottle", "bin": "recyclable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: plastics, bottles",
+      "why": "A clean, empty plastic bottle can be made into something new. Rinse it, then put it in blue.",
+      "funFact": "Recycled plastic bottles can become fibers for things like bags and clothes.",
+      "shape": "bottle", "color": "#8FD8F7", "accent": "#2F80ED" },
+
+    { "id": "aluminum-can", "name": "Aluminum can", "bin": "recyclable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: aluminum, cans",
+      "why": "Aluminum cans are metal. When they are empty and clean, they can be melted and made into new cans.",
+      "funFact": "Aluminum can be recycled again and again.",
+      "shape": "can", "color": "#C9D1DB", "accent": "#E5484D" },
+
+    { "id": "tin-can", "name": "Tin can", "bin": "recyclable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: tins",
+      "why": "Cans from sardines or corned beef are metal. Rinse them, and they can be recycled.",
+      "funFact": "Most tin cans are really made of steel with a thin coat of tin.",
+      "shape": "tinCan", "color": "#BCC3CB", "accent": "#F2A93B" },
+
+    { "id": "glass-bottle", "name": "Glass bottle", "bin": "recyclable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: glass, bottles",
+      "why": "Glass can be melted and shaped into new bottles. Clean glass bottles go in blue.",
+      "funFact": "Glass is made from sand that is heated until it melts.",
+      "shape": "glassBottle", "color": "#3FA66B", "accent": "#2B7A4B" },
+
+    { "id": "clean-paper", "name": "Clean paper", "bin": "recyclable", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: paper",
+      "why": "Clean, dry paper can be made into new paper. Keep it away from water and food!",
+      "funFact": "Recycled paper can become new notebooks, boxes and tissue.",
+      "shape": "paperStack", "color": "#FFFFFF", "accent": "#9FB4D0" },
+
+    { "id": "cardboard-box", "name": "Cardboard box", "bin": "recyclable", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 5 table: paper",
+      "why": "Cardboard is a thick kind of paper. If it is clean and dry, flatten it and put it in blue.",
+      "funFact": "Flattening boxes saves space, so more recyclables fit in the bin.",
+      "shape": "cardboard", "color": "#C8935A", "accent": "#E8D3A8" },
+
+    { "id": "glass-jar", "name": "Glass jar", "bin": "recyclable", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 5 table: glass",
+      "why": "An empty glass jar, like one from jam, can be recycled when it is clean.",
+      "funFact": "Clean glass jars can also be reused at home to keep beans, buttons or crayons.",
+      "shape": "jar", "color": "#A8DDE0", "accent": "#E5484D" },
+
+    { "id": "plastic-tub", "name": "Empty plastic tub", "bin": "recyclable", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 5 table: plastics",
+      "why": "An empty plastic tub, like one from ice cream, is recyclable plastic. Rinse out the food first.",
+      "funFact": "Rinsing containers helps keep the whole recycling bin clean.",
+      "shape": "tub", "color": "#F4F4F4", "accent": "#E86F9E" },
+
+    { "id": "steel-pot", "name": "Old steel pot", "bin": "recyclable", "tier": 3, "basis": "denr_draft", "basisRef": "Sec. 5 table: iron and steel",
+      "why": "An old pot made of steel is metal. Metal can be melted and made into new things, so it goes in blue.",
+      "funFact": "Junkshops collect old metal so it can be recycled.",
+      "shape": "pot", "color": "#9AA3AD", "accent": "#3B3F45" },
+
+    { "id": "candy-wrapper", "name": "Candy wrapper", "bin": "residual", "tier": 1, "basis": "common_practice", "basisRef": null,
+      "why": "Candy wrappers are made of thin, mixed layers that are very hard to recycle. They go in the black bin.",
+      "funFact": "Some wrappers are plastic and metal stuck together. That is why they are so hard to recycle.",
+      "shape": "wrapper", "color": "#FF6FA8", "accent": "#FFD95A" },
+
+    { "id": "styrofoam-cup", "name": "Styrofoam cup", "bin": "residual", "tier": 2, "basis": "common_practice", "basisRef": null,
+      "why": "Styrofoam breaks into tiny bits and is hard to recycle in most places, so it goes in the black bin.",
+      "funFact": "Styrofoam is mostly air! That is why it is so light.",
+      "shape": "cup", "color": "#FFFFFF", "accent": "#D7DEE8" },
+
+    { "id": "snack-wrapper", "name": "Snack wrapper", "bin": "residual", "tier": 2, "basis": "common_practice", "basisRef": null,
+      "why": "Shiny snack bags are plastic and foil stuck together. They are very hard to recycle, so they go in the black bin.",
+      "funFact": "A reusable lunch box means fewer wrappers to throw away.",
+      "shape": "snackBag", "color": "#F7B32B", "accent": "#E5484D" },
+
+    { "id": "broken-plate", "name": "Broken ceramic plate", "bin": "residual", "tier": 3, "basis": "common_practice", "basisRef": null,
+      "why": "Ceramic does not rot, and it cannot be recycled with glass bottles. It goes in the black bin. Sharp pieces should be wrapped by an adult first.",
+      "funFact": "Ceramic is clay that was baked very hot, so it becomes hard like stone.",
+      "shape": "shards", "color": "#F3F3F3", "accent": "#2F80ED" },
+
+    { "id": "cigarette-butts", "name": "Cigarette butts", "bin": "residual", "tier": 3, "basis": "common_practice", "basisRef": null,
+      "why": "Cigarette filters do not break down easily and cannot be recycled, so they go in the black bin. Never pick them up with bare hands.",
+      "funFact": "Cigarette filters look like cotton, but they are made of a kind of plastic.",
+      "shape": "butts", "color": "#F2F2F2", "accent": "#E58A3B" },
+
+    { "id": "rubber-slipper", "name": "Old rubber slipper", "bin": "residual", "tier": 3, "basis": "common_practice", "basisRef": null,
+      "why": "A worn-out rubber slipper does not rot and usually cannot be recycled here, so it goes in the black bin.",
+      "funFact": "Some artists turn old slippers found on beaches into colorful toys and art.",
+      "shape": "slipper", "color": "#3D7EDB", "accent": "#FFFFFF" },
+
+    { "id": "dry-cell-battery", "name": "Dry-cell battery", "bin": "hazardous", "tier": 1, "basis": "denr_draft", "basisRef": "Sec. 5 table: household/dry cell batteries",
+      "why": "Batteries have chemicals inside that can hurt people and nature, so they go in the red bin.",
+      "funFact": "Old batteries can leak, so keep used ones in a dry place until they are collected.",
+      "shape": "battery", "color": "#2F2F2F", "accent": "#E8B83A" },
+
+    { "id": "fluorescent-tube", "name": "Broken fluorescent tube", "bin": "hazardous", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 5 table: busted or broken fluorescent lamps",
+      "why": "Fluorescent lamps can have a little mercury inside, which is harmful. A broken one goes in the red bin. Do not touch it!",
+      "funFact": "Wrapping broken glass in thick paper or cardboard keeps waste collectors safe.",
+      "shape": "tube", "color": "#F5F7FA", "accent": "#9AA3AD" },
+
+    { "id": "paint-can", "name": "Paint can", "bin": "hazardous", "tier": 2, "basis": "denr_draft", "basisRef": "Sec. 5 table: containers of paint and thinner",
+      "why": "Old paint can have harmful chemicals. Paint containers go in the red bin.",
+      "funFact": "Old paint should never be poured down a drain or into a river.",
+      "shape": "paintCan", "color": "#9AA3AD", "accent": "#19B6A6" },
+
+    { "id": "pesticide-bottle", "name": "Pesticide bottle", "bin": "hazardous", "tier": 3, "basis": "denr_draft", "basisRef": "Sec. 5 table: pesticides",
+      "why": "Pesticides are poisons made to kill bugs. Their bottles are hazardous, even when empty.",
+      "funFact": "Pesticides should always be kept where children and pets cannot reach them.",
+      "shape": "sprayBottle", "color": "#F06A3C", "accent": "#1B2B45" },
+
+    { "id": "old-cell-phone", "name": "Old cell phone", "bin": "hazardous", "tier": 3, "basis": "denr_draft", "basisRef": "Sec. 5 table: consumer electronics such as cell phones",
+      "why": "Phones have batteries and metals inside that can be harmful, so old phones go in the red bin.",
+      "funFact": "Old phones have tiny bits of metals like copper inside that can be recovered.",
+      "shape": "phone", "color": "#2B3445", "accent": "#5FC7F5" },
+
+    { "id": "mercury-thermometer", "name": "Mercury thermometer", "bin": "hazardous", "tier": 3, "basis": "denr_draft", "basisRef": "Sec. 5 table: mercury-containing thermometers",
+      "why": "Silver-colored thermometers can have mercury inside, which is poisonous. If one breaks, stay away from it.",
+      "funFact": "Many thermometers today are digital and have no mercury inside.",
+      "shape": "thermometer", "color": "#EEF2F7", "accent": "#C0C7D1" }
+  ]
+}

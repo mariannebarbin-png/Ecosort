@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSort - Sort the trash, save the village!</title>
+  <meta name="description" content="EcoSort is a 3D browser game that teaches kids which bin each kind of waste goes in.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- A-Frame from a CDN with a pinned version (never "latest", so the game
+       cannot break when a new version ships). If the CDN is blocked, the next
+       script loads the identical local copy from /vendor. -->
+  <script src="https://cdn.jsdelivr.net/npm/aframe@1.8.0/dist/aframe-v1.8.0.min.js"></script>
+  <script src="js/aframe-fallback.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <!-- The 3D scene is created by js/main.js after our components register. -->
+  <div id="scene-root"></div>
+
+  <!-- ============ HUD (HTML overlay, not 3D text) ============ -->
+  <div id="hud" class="hud" hidden>
+    <div class="hud-card hud-left">
+      <div class="hud-title"><span id="hud-level"></span> <span class="dot">&middot;</span> <span id="hud-area"></span></div>
+      <div class="hud-stats">
+        <div class="stat"><span class="stat-label" data-i18n="hud.score"></span><span class="stat-value" id="hud-score">0</span></div>
+        <div class="stat"><span class="stat-label" data-i18n="hud.streak"></span><span class="stat-value"><span id="hud-streak">0</span> <small id="hud-combo">x1</small></span></div>
+        <div class="stat"><span class="stat-label" data-i18n="hud.left"></span><span class="stat-value" id="hud-left">0</span></div>
+        <div class="stat" id="hud-time-wrap" hidden><span class="stat-label" data-i18n="hud.time"></span><span class="stat-value" id="hud-time">0:00</span></div>
+        <div class="stat" id="hud-lives-wrap" hidden><span class="stat-label" data-i18n="hud.hearts"></span><span class="stat-value hearts" id="hud-lives"></span></div>
+      </div>
+      <div class="meter" aria-label="Village cleanliness">
+        <span class="stat-label" data-i18n="hud.village"></span>
+        <div class="meter-track"><div class="meter-fill" id="hud-meter"></div></div>
+      </div>
+    </div>
+    <div class="hud-buttons">
+      <button class="btn btn-small" id="btn-hint" type="button"><span data-i18n="hud.hint"></span> <span class="badge" id="hud-hints">0</span></button>
+      <button class="btn btn-small" id="btn-pedia" type="button" data-i18n="hud.pedia"></button>
+      <button class="btn btn-small" id="btn-sound" type="button" data-i18n="hud.sound"></button>
+      <button class="btn btn-small" id="btn-menu" type="button" data-i18n="hud.menu"></button>
+    </div>
+  </div>
+
+  <div id="carry-panel" class="carry-panel" hidden>
+    <span class="carry-label" data-i18n="carry.holding"></span>
+    <strong id="carry-name"></strong>
+    <button class="btn btn-small btn-light" id="btn-put-back" type="button" data-i18n="carry.putBack"></button>
+  </div>
+
+  <div id="controls-hint" class="controls-hint" hidden></div>
+  <!-- Only visible when the optional mouse lock is on: you aim with the screen center. -->
+  <div id="crosshair" class="crosshair" hidden aria-hidden="true"></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ Screens and cards ============ -->
+  <section id="screen-loading" class="overlay overlay-solid">
+    <div class="loading-box">
+      <h1 class="logo" data-i18n="app.title"></h1>
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-text" data-i18n="app.loading"></p>
+    </div>
+  </section>
+
+  <section id="screen-start" class="overlay" hidden aria-labelledby="start-title">
+    <div class="card card-wide start-card">
+      <h1 class="logo" id="start-title" data-i18n="app.title"></h1>
+      <p class="tagline" data-i18n="app.tagline"></p>
+      <h2 id="story-title"></h2>
+      <div id="story-text" class="story"></div>
+
+      <form id="name-form" class="name-form" autocomplete="off" novalidate>
+        <div id="welcome-back" hidden>
+          <p class="welcome" id="welcome-text"></p>
+          <button class="link-btn" id="btn-change-name" type="button" data-i18n="start.notYou"></button>
+        </div>
+        <div id="name-entry">
+          <label for="nickname" data-i18n="start.nicknameLabel"></label>
+          <input id="nickname" name="nickname" maxlength="12" spellcheck="false">
+          <p class="help" data-i18n="start.nicknameHelp"></p>
+        </div>
+        <p class="form-error" id="name-error" role="alert"></p>
+        <div class="row">
+          <button class="btn" id="btn-play" type="submit" data-i18n="start.play"></button>
+          <button class="btn btn-light" id="btn-guest" type="button" data-i18n="start.guest"></button>
+        </div>
+        <p class="help" data-i18n="start.guestNote"></p>
+      </form>
+      <div class="row row-links">
+        <button class="link-btn" id="btn-start-leaderboard" type="button" data-i18n="start.leaderboard"></button>
+        <button class="link-btn" id="btn-start-help" type="button" data-i18n="start.howTo"></button>
+      </div>
+      <p class="source-note" data-i18n="source.short"></p>
+    </div>
+  </section>
+
+  <section id="screen-levels" class="overlay" hidden aria-labelledby="levels-title">
+    <div class="card card-wide">
+      <h2 id="levels-title" data-i18n="levelSelect.title"></h2>
+      <div id="level-list" class="level-list"></div>
+      <p class="offline-note" id="offline-note" hidden data-i18n="app.offlineNote"></p>
+      <div class="row">
+        <button class="btn" id="btn-levels-hero" type="button" hidden data-i18n="levelSelect.hero"></button>
+        <button class="btn btn-light" id="btn-levels-pedia" type="button" data-i18n="hud.pedia"></button>
+        <button class="btn btn-light" id="btn-levels-back" type="button" data-i18n="report.menu"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="card-intro" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="card">
+      <p class="eyebrow" id="intro-level"></p>
+      <h2 id="intro-title"></h2>
+      <p id="intro-text" class="story"></p>
+      <ul id="intro-rules" class="rule-pills"></ul>
+      <div class="row"><button class="btn" id="btn-begin" type="button" data-i18n="story.begin"></button></div>
+    </div>
+  </section>
+
+  <section id="card-feedback" class="overlay overlay-light" hidden role="dialog" aria-modal="true" aria-labelledby="fb-title">
+    <div class="card feedback-card" id="fb-card">
+      <div class="ribbon" id="fb-ribbon"><span id="fb-title"></span></div>
+      <h3 class="fb-item" id="fb-item"></h3>
+      <p class="fb-bin"><span class="bin-chip" id="fb-chip"></span><span id="fb-goes"></span></p>
+      <p class="fb-chose" id="fb-chose" hidden></p>
+      <div class="fb-section"><h4 data-i18n="feedback.why"></h4><p id="fb-why"></p></div>
+      <p class="safety" id="fb-safety" hidden data-i18n="feedback.safety"></p>
+      <div class="fb-section"><h4 data-i18n="feedback.funFact"></h4><p id="fb-fact"></p></div>
+      <p class="basis"><span data-i18n="feedback.source"></span>: <span id="fb-basis"></span></p>
+      <p class="fb-points" id="fb-points"></p>
+      <p class="fb-points-detail" id="fb-points-detail"></p>
+      <p class="fb-heart" id="fb-heart" hidden data-i18n="feedback.heartLost"></p>
+      <div class="row">
+        <button class="btn" id="btn-continue" type="button"><span data-i18n="feedback.continue"></span> <small class="key-hint" data-i18n="feedback.continueHint"></small></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-report" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="report-title">
+    <div class="card card-wide report-card">
+      <h2 id="report-title"></h2>
+      <p id="report-reason" class="report-reason"></p>
+      <div class="report-stats">
+        <div><span class="stat-label" data-i18n="report.accuracy"></span><strong id="report-accuracy"></strong></div>
+        <div><span class="stat-label" data-i18n="report.correct"></span><strong id="report-correct"></strong></div>
+        <div><span class="stat-label" data-i18n="report.score"></span><strong id="report-score"></strong></div>
+      </div>
+      <p id="report-needed"></p>
+      <p id="report-best" class="report-best"></p>
+      <div id="report-lists"></div>
+      <p id="report-save" class="save-status"></p>
+      <div class="row">
+        <button class="btn" id="btn-hero" type="button" hidden data-i18n="report.hero"></button>
+        <button class="btn" id="btn-next" type="button" data-i18n="report.next"></button>
+        <button class="btn" id="btn-retry" type="button" data-i18n="report.retry"></button>
+        <button class="btn btn-light" id="btn-report-menu" type="button" data-i18n="report.menu"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Village Hero ending: shown after the truck drives back in. -->
+  <section id="screen-hero" class="overlay overlay-light" hidden role="dialog" aria-modal="true" aria-labelledby="hero-title">
+    <div class="card card-wide hero-card">
+      <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+      <h1 class="hero-title" id="hero-title" data-i18n="hero.title"></h1>
+      <p id="hero-story" class="hero-story"></p>
+      <div class="report-stats">
+        <div><span class="stat-label" data-i18n="hero.totalScore"></span><strong id="hero-score"></strong></div>
+        <div><span class="stat-label" data-i18n="hero.accuracy"></span><strong id="hero-accuracy"></strong><small class="stat-note" data-i18n="hero.accuracyNote"></small></div>
+        <div><span class="stat-label" data-i18n="hero.discovered"></span><strong id="hero-discovered"></strong></div>
+      </div>
+      <div class="hero-tip" id="hero-tip">
+        <h3 id="hero-tip-title"></h3>
+        <p class="fb-bin"><span class="bin-chip" id="hero-chip"></span><span id="hero-mixed"></span></p>
+        <p id="hero-tip-text"></p>
+      </div>
+      <div class="row">
+        <button class="btn" id="btn-hero-pedia" type="button" data-i18n="hero.pedia"></button>
+        <button class="btn btn-light" id="btn-hero-leaderboard" type="button" data-i18n="hero.leaderboard"></button>
+        <button class="btn btn-light" id="btn-hero-again" type="button" data-i18n="hero.again"></button>
+        <button class="btn btn-light" id="btn-hero-menu" type="button" data-i18n="hero.menu"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-menu" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="card card-narrow">
+      <h2 id="menu-title" data-i18n="menu.title"></h2>
+      <div class="stack">
+        <button class="btn" id="btn-resume" type="button" data-i18n="menu.resume"></button>
+        <button class="btn btn-light" id="btn-restart" type="button" data-i18n="menu.restart"></button>
+        <button class="btn btn-light" id="btn-mouselock" type="button" aria-pressed="false"></button>
+        <button class="btn btn-light" id="btn-menu-help" type="button" data-i18n="menu.help"></button>
+        <button class="btn btn-light" id="btn-menu-leaderboard" type="button" data-i18n="menu.leaderboard"></button>
+        <button class="btn btn-light" id="btn-quit" type="button" data-i18n="menu.quit"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-leaderboard" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="card">
+      <h2 id="lb-title" data-i18n="leaderboard.title"></h2>
+      <div id="lb-body"></div>
+      <div class="row"><button class="btn" id="btn-lb-close" type="button" data-i18n="leaderboard.close"></button></div>
+    </div>
+  </section>
+
+  <section id="panel-help" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="card">
+      <h2 id="help-title" data-i18n="help.title"></h2>
+      <ul id="help-list" class="help-list"></ul>
+      <div class="row"><button class="btn" id="btn-help-close" type="button" data-i18n="help.close"></button></div>
+    </div>
+  </section>
+
+  <!-- Trash-pedia: everything the player has learned, grouped by bin. -->
+  <section id="panel-pedia" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="pedia-title">
+    <div class="card card-xwide pedia-card">
+      <div class="pedia-head">
+        <div class="pedia-title-row">
+          <div>
+            <h2 id="pedia-title" data-i18n="pedia.title"></h2>
+            <p class="pedia-count" id="pedia-count"></p>
+          </div>
+          <button class="btn btn-small" id="btn-pedia-close" type="button"><span data-i18n="pedia.close"></span> <small class="key-hint">Tab / Esc</small></button>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="pedia-meter"></div></div>
+        <p class="pedia-holding" id="pedia-holding" hidden data-i18n="pedia.holding"></p>
+      </div>
+      <div id="pedia-body"></div>
+      <p class="source-note" data-i18n="source.short"></p>
+    </div>
+  </section>
+
+  <noscript><p class="noscript">EcoSort needs JavaScript to run.</p></noscript>
+</body>
+</html>

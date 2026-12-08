@@ -1,0 +1,11 @@
+{
+  "_about": "Level settings. Same shape as the 'levels' table. areaSize is the full width (in meters) of the square play area. Needed correct = ceil(itemCount x passAccuracy): 3 of 5, 8 of 10, 13 of 15. Every level allows 2 mistakes; the 3rd ends the level (and in Level 3 uses up the last heart).",
+  "levels": [
+    { "number": 1, "slug": "home-yard", "name": "Home Yard",
+      "itemCount": 5, "passAccuracy": 0.6, "timeLimitSec": null, "hints": 3, "lives": null, "maxTier": 1, "areaSize": 12 },
+    { "number": 2, "slug": "market-river", "name": "Market and River Bank",
+      "itemCount": 10, "passAccuracy": 0.8, "timeLimitSec": 150, "hints": 1, "lives": null, "maxTier": 2, "areaSize": 20 },
+    { "number": 3, "slug": "barangay-cleanup", "name": "Barangay Clean-up",
+      "itemCount": 15, "passAccuracy": 0.86, "timeLimitSec": 210, "hints": 0, "lives": 3, "maxTier": 3, "areaSize": 28 }
+  ]
+}
